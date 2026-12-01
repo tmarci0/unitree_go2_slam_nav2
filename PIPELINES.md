@@ -302,9 +302,6 @@ of the current launch/configuration combination:
   measured.
 - [config/rtabmap.yaml](config/rtabmap.yaml) is a legacy config that no
   launch uses.
-- [PIPELINE_COMPARISON.md](PIPELINE_COMPARISON.md) contains earlier
-  comparison notes. Use the launch/configuration descriptions in this file
-  for the active pipelines.
 - The Unitree LiDAR-only skirt filter needs `base_link -> utlidar_lidar`,
   even though its input cloud is in `odom`.
 - Set `database_path` for the target system and use `delete_db:=false` to
