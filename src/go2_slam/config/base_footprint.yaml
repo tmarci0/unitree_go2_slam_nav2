@@ -1,0 +1,26 @@
+base_footprint_publisher:
+  ros__parameters:
+    imu_topic: /imu/data
+    sport_state_topic: /sportmodestate
+
+    parent_frame: body
+    child_frame: base_footprint
+
+    # Tilt filter cutoff (Hz) and TF publication rate (Hz).
+    tilt_cutoff_hz: 20.0
+    publish_rate: 50.0
+
+    # SportModeState height when lying on the belly (m).
+    body_height_when_lying: 0.071
+
+    # Fallback when sport-state height is missing or stale (m).
+    default_body_height: 0.32
+    body_height_min: 0.05
+    body_height_max: 0.60
+    height_filter_tau: 0.1
+    sport_state_timeout: 0.5
+
+    input_odom_frame: camera_init
+    output_odom_frame: odom
+    # Startup averaging window (s). Keep the robot still.
+    odom_averaging_time: 2.0
