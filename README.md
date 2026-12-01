@@ -1,11 +1,12 @@
-# Unitree Go2 SLAM and Nav2
+# Unitree Go2 RTAB-Map
 
-This branch contains the FAST-LIO2 pipeline for the Unitree Go2 and Hesai XT16,
-with SLAM Toolbox mapping/localization and optional Nav2 navigation.
+This branch contains four RTAB-Map mapping/localization modes using Go2
+odometry with Unitree LiDAR, Hesai LiDAR, RealSense RGB-D, or RGB-D and
+Unitree LiDAR together.
 
 The repository root is the ROS 2 workspace root. See
-[setup and usage](src/go2_slam/README.md) for external dependencies, build steps,
-and launch commands.
+[setup and usage](src/go2_rtabmap/README.md) and
+[pipeline details](src/go2_rtabmap/PIPELINES.md).
 
-The alternative pipeline is on the
-[rtabmap branch](https://github.com/tmarci0/unitree_go2_slam_nav2/tree/rtabmap).
+The FAST-LIO2 and Nav2 pipeline is on the
+[main branch](https://github.com/tmarci0/unitree_go2_slam_nav2/tree/main).

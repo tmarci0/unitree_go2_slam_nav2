@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Robot DDS domain and wired interface. -->
+<!--
+  Go2 DDS communication on domain 0 through the wired interface enP8p1s0.
+-->
 <CycloneDDS>
   <Domain Id="0">
     <General>

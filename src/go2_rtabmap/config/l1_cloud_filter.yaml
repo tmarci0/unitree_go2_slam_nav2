@@ -1,0 +1,27 @@
+/l1_cloud_filter:
+  ros__parameters:
+    input_topic: /rtabmap/cloud_deskewed_corrected
+    output_topic: /rtabmap/cloud_l1_filtered
+    zero_epsilon: 1.0e-6
+    enable_skirt_filter: true
+    skirt_radius: 0.33  # 3D distance from the LiDAR origin (spherical self-return shell)
+    lidar_frame: utlidar_lidar
+    base_frame: base_link
+    enable_body_filter: false
+    # Set measured bounds before enabling the body filter.
+    body_min_x: 0.0
+    body_max_x: 0.0
+    body_min_y: 0.0
+    body_max_y: 0.0
+    body_min_z: 0.0
+    body_max_z: 0.0
+    diagnostics_period: 2.0
+
+/rtabmap/l1_cloud_assembler:
+  ros__parameters:
+    assembling_time: 0.5
+    fixed_frame_id: odom
+    voxel_size: 0.03
+    # Disabled until bag/robot validation: sparse legs should not be lost.
+    noise_radius: 0.0
+    noise_min_neighbors: 2

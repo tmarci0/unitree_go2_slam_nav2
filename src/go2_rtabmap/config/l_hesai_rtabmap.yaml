@@ -1,0 +1,68 @@
+# Hesai LiDAR + Go2 odometry. Mapping parameters match l_utlidar_rtabmap.yaml;
+# only the input cloud and its required sensor TF/clock handling differ.
+/rtabmap/rtabmap:
+  ros__parameters:
+    subscribe_depth: false
+    subscribe_rgb: false
+    subscribe_rgbd: false
+    subscribe_stereo: false
+    subscribe_scan: false
+    subscribe_scan_cloud: true
+    subscribe_odom: false
+    subscribe_odom_info: false
+    approx_sync: false
+    sync_queue_size: 10
+    topic_queue_size: 10
+    map_always_update: true
+    odom_tf_linear_variance: 0.001
+    odom_tf_angular_variance: 0.001
+
+    "Reg/Strategy": "1"
+    "RGBD/NeighborLinkRefining": "true"
+    "RGBD/ProximityBySpace": "true"
+    "RGBD/ProximityByTime": "false"
+    "RGBD/ProximityPathMaxNeighbors": "5"
+    "RGBD/OptimizeFromGraphEnd": "false"
+    "RGBD/OptimizeMaxError": "4"
+    "RGBD/CreateOccupancyGrid": "true"
+    "RGBD/LinearUpdate": "0.15"
+    "RGBD/AngularUpdate": "0.15"
+
+    "Rtabmap/DetectionRate": "2.0"
+    "Rtabmap/TimeThr": "1000"
+
+    "Mem/STMSize": "30"
+    "Mem/IncrementalMemory": "true"
+    "Mem/InitWMWithAllNodes": "false"
+    "Optimizer/Strategy": "1"
+
+    "Grid/Sensor": "0"
+    # Ray tracing clears free space between the sensor and each hit.
+    "Grid/RayTracing": "true"
+    "Grid/3D": "false"
+    "Grid/PreVoxelFiltering": "true"
+    # Cloud range: 0.2-10 m. Obstacle heights are relative to base_link.
+    "Grid/RangeMin": "0.2"
+    "Grid/RangeMax": "10.0"
+    # Height-band segmentation (no normals): points below MaxGroundHeight are
+    # ground (free space), points from there up to MaxObstacleHeight are
+    # obstacles, points above are dropped.
+    "Grid/NormalsSegmentation": "false"
+    "Grid/MaxGroundHeight": "-0.15"
+    "Grid/MaxObstacleHeight": "0.3"
+    "Grid/CellSize": "0.05"
+    "Grid/ScanDecimation": "2"
+    "Grid/MapFrameProjection": "false"
+    "Grid/ClusterRadius": "0.10"
+    "Grid/MinClusterSize": "15"
+    "Grid/FlatObstacleDetected": "true"
+    "Grid/MaxGroundAngle": "45"
+    "Grid/NormalK": "20"
+    "Grid/NoiseFilteringRadius": "0.08"
+    "Grid/NoiseFilteringMinNeighbors": "5"
+ 
+    "Icp/VoxelSize": "0.10"
+    "Icp/MaxCorrespondenceDistance": "0.50"
+    "Icp/Iterations": "30"
+    "Icp/PointToPlane": "true"
+    "Icp/CorrespondenceRatio": "0.20"

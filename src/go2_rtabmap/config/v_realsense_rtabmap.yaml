@@ -1,0 +1,83 @@
+# RGB-D mapping and visual loop closure with Go2 odometry.
+# RTAB-Map 0.23.13 / ROS 2 Humble baseline. No LiDAR cloud input.
+
+/vslam/rgbd_sync:
+  ros__parameters:
+    use_sim_time: false
+    approx_sync: true
+    approx_sync_max_interval: 0.1
+    topic_queue_size: 20
+    sync_queue_size: 20
+    qos: 2
+    qos_camera_info: 2
+    depth_scale: 1.0
+    image_transport: raw
+    depth_transport: raw
+    compressed_rate: 5.0
+    decimation: 1
+
+/rtabmap/rtabmap:
+  ros__parameters:
+    use_sim_time: false
+    frame_id: base_link
+    odom_frame_id: ""
+    map_frame_id: map
+    publish_tf: true
+    wait_for_transform: 0.5
+    subscribe_rgbd: true
+    rgbd_cameras: 1
+    subscribe_rgb: false
+    subscribe_depth: false
+    subscribe_stereo: false
+    subscribe_scan: false
+    subscribe_scan_cloud: false
+    subscribe_odom: true
+    subscribe_odom_info: false
+    approx_sync: true
+    approx_sync_max_interval: 0.1
+    topic_queue_size: 10
+    sync_queue_size: 10
+    qos_image: 2
+    qos_odom: 2
+    odom_sensor_sync: false
+    map_always_update: true
+
+    "Reg/Strategy": "0"
+    "Reg/Force3DoF": "false"
+    "RGBD/NeighborLinkRefining": "true"
+    "RGBD/ProximityBySpace": "true"
+    "RGBD/ProximityByTime": "false"
+    "RGBD/ProximityPathMaxNeighbors": "5"
+    "RGBD/OptimizeFromGraphEnd": "false"
+    "RGBD/OptimizeMaxError": "4"
+    "RGBD/LinearUpdate": "0.15"
+    "RGBD/AngularUpdate": "0.15"
+    "Rtabmap/DetectionRate": "2.0"
+    "Rtabmap/TimeThr": "1000"
+    "Mem/STMSize": "30"
+    "Mem/IncrementalMemory": "true"
+    "Mem/InitWMWithAllNodes": "false"
+    "Optimizer/Strategy": "1"
+    "Kp/MaxFeatures": "600"
+    "Vis/MinInliers": "15"
+    "Vis/MaxDepth": "4.0"
+
+    "RGBD/CreateOccupancyGrid": "true"
+    "Grid/Sensor": "1"
+    # Ray tracing clears free space between the sensor and each hit.
+    "Grid/RayTracing": "true"
+    "Grid/3D": "false"
+    "Grid/PreVoxelFiltering": "true"
+    "Grid/RangeMin": "0.25"
+    "Grid/RangeMax": "4.0"
+    "Grid/MaxObstacleHeight": "0.3"
+    "Grid/CellSize": "0.05"
+    "Grid/DepthDecimation": "2"
+    "Grid/NormalsSegmentation": "true"
+    "Grid/ClusterRadius": "0.10"
+    "Grid/MinClusterSize": "15"
+    "Grid/FlatObstacleDetected": "true"
+    "Grid/MaxGroundAngle": "45"
+    "Grid/NormalK": "20"
+    "Grid/NoiseFilteringRadius": "0.08"
+    "Grid/NoiseFilteringMinNeighbors": "5"
