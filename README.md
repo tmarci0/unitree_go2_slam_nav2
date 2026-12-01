@@ -4,7 +4,7 @@ ROS 2 Humble package for Unitree Go2 mapping, localization, and navigation with 
 Hesai XT16 LiDAR.
 
 ```text
-LiDAR + IMU -> FAST-LIO -> pointcloud_to_laserscan -> slam_toolbox -> Nav
+LiDAR + IMU -> FAST-LIO -> pointcloud_to_laserscan -> slam_toolbox -> Nav2
 ```
 
 ## Requirements and build
@@ -27,21 +27,6 @@ included in this folder; the `slam_motion` ROS wrapper is included. To recreate
 the pipeline, obtain those components or implement compatible IMU and motion
 interfaces, adapting the build and launch setup as needed.
 
-From the repository root:
-
-```bash
-source /opt/ros/humble/setup.bash
-source /path/to/unitree_ros2/setup.sh
-source /path/to/hesai_ws/install/setup.bash
-source /path/to/fastlio2_ros2_ws/install/setup.bash
-source /path/to/imu_bridge_ws/install/setup.bash
-rosdep install --from-paths . --ignore-src --rosdistro humble -y
-colcon build --base-paths . --symlink-install --cmake-args \
-  -DUNITREE_TOOLS_DIR=/path/to/unitreeTools \
-  -DUNITREE_PREFIX=/home/unitree/proj/install
-source install/setup.bash
-```
-
 Replace the example paths with your built workspaces. Source the same environment
 in each terminal used to launch the pipeline. The Go2 interface must also provide
 `/sportmodestate` for the footprint height estimate.
@@ -60,8 +45,7 @@ ros2 launch go2_slam go2_slam.launch.py slam_mode:=mapping nav2:=false
 Localization without navigation:
 
 ```bash
-ros2 launch go2_slam go2_slam.launch.py \
-  map_file:=/path/to/maps/site nav2:=false
+ros2 launch go2_slam go2_slam.launch.py map_file:=/path/to/maps/site nav2:=false
 ```
 
 Navigation with localization:
