@@ -35,7 +35,7 @@ node, FAST-LIO estimator, 2D scan converter, or Nav2 stack.
 ## 2. Starting a pipeline
 
 ```bash
-# From the RTAB-Map workspace, after sourcing ROS, Unitree and install/setup.bash:
+# From the repository root, after sourcing ROS, Unitree and install/setup.bash:
 mkdir -p database
 ros2 launch go2_rtabmap rtabmap_slam.launch.py pipeline:=l_utlidar \
   database_path:="$PWD/database/rtabmap_go2_lidar.db" delete_db:=false
