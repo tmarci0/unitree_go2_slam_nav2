@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Record the raw inputs of go2_slam and the RTAB-Map pipelines (l_utlidar,
-# l_hesai, v_realsense, vl_rtabmap_slam) to an MCAP bag in rtabmap_slam/bags/.
+# l_hesai, v_realsense, vl_rtabmap_slam) to an MCAP bag in BAG_DIR.
 #
 # Before recording (each in its own terminal, with the same ROS/DDS env as below):
 #   ros2 launch go2_slam onlyFastLio.launch.py foxglove:=false   # Hesai + IMU bridge
@@ -26,16 +26,16 @@
 #   ros2 bag play <bag> --clock 200 --remap /camera/tf_static:=/tf_static
 
 source /opt/ros/humble/setup.bash
-source ~/unitree_ros2/setup.sh
-source ~/proj/ros/install/setup.bash
+source /path/to/unitree_ros2/setup.sh
+source /path/to/ros2_ws/install/setup.bash
 set -euo pipefail
 
 # Match the ROS/DDS settings in rtabmap_slam.launch.py.
 export ROS_DOMAIN_ID=0
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-export CYCLONEDDS_URI="file://$HOME/proj/ros/src/rtabmap_slam/config/cyclonedds_go2.xml"
+export CYCLONEDDS_URI="file:///path/to/go2_rtabmap/config/cyclonedds_go2.xml"
 
-BAG_DIR="$HOME/proj/ros/src/rtabmap_slam/bags"
+BAG_DIR="/path/to/bags"
 mkdir -p "$BAG_DIR"
 
 TOPICS=(

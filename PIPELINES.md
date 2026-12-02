@@ -48,9 +48,10 @@ ros2 run go2_rtabmap rtabmap_slam_start.sh pipeline:=l_utlidar \
   database_path:=/absolute/path/rtabmap_go2_lidar.db delete_db:=false
 ```
 
-The wrapper sources `/opt/ros/humble/setup.bash`, `~/unitree_ros2/setup.sh`,
-and `~/proj/ros/install/setup.bash`. Use it when those paths match the target
-environment. Direct launch uses the environment already sourced in the terminal.
+The wrapper sources `/opt/ros/humble/setup.bash`, `/path/to/unitree_ros2/setup.sh`,
+and `/path/to/ros2_ws/install/setup.bash`. Replace the `/path/to/...` entries
+with your local paths before using the wrapper. Direct launch uses the
+environment already sourced in the terminal.
 
 [rtabmap_slam.launch.py](launch/rtabmap_slam.launch.py) is only a selector.
 Its `pipeline` argument accepts `vl_rtabmap_slam` (default), `v_realsense`,
@@ -62,7 +63,7 @@ Launch arguments common to all four:
 | --- | --- | --- |
 | `mapping` | `true` | `true` sets `Mem/IncrementalMemory=true`. `false` gives localization: `IncrementalMemory=false` and `Mem/InitWMWithAllNodes=true` |
 | `delete_db` | `true` | Combined with `mapping:=true`, passes `--delete_db_on_start`. **Overwrites the DB.** |
-| `database_path` | `~/proj/ros/src/rtabmap_slam/database/<filename above>` | Pass the path for this workspace; use one DB per pipeline |
+| `database_path` | `/path/to/maps/<filename above>` | Pass the path for this workspace; use one DB per pipeline |
 | `use_sim_time` | `false` | Set `true` for bag replay |
 | `publish_map_tf` | `true` | RTAB-Map publishes `map -> odom` |
 | `qos` | `2` (best effort) | Sensor QoS |
@@ -71,7 +72,8 @@ Launch arguments common to all four:
 
 Every launch sets `ROS_DOMAIN_ID=0`, `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`
 and `CYCLONEDDS_URI` to [cyclonedds_go2.xml](config/cyclonedds_go2.xml)
-(interface `enP8p1s0`). A different DDS file can be selected with
+(interface `YOUR_NETWORK_INTERFACE`). Replace this placeholder with your wired
+interface, or select your configured DDS file with
 `cyclonedds_config:=/absolute/path/config.xml`.
 
 For localization, use `mapping:=false` with an existing database from the

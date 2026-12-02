@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Go2 DDS communication on domain 0 through the wired interface enP8p1s0.
+  Go2 DDS communication on domain 0 through the wired interface YOUR_NETWORK_INTERFACE.
 -->
 <CycloneDDS>
   <Domain Id="0">
     <General>
       <Interfaces>
-        <NetworkInterface name="enP8p1s0" priority="default" multicast="default"/>
+        <NetworkInterface name="YOUR_NETWORK_INTERFACE" priority="default" multicast="default"/>
       </Interfaces>
     </General>
   </Domain>

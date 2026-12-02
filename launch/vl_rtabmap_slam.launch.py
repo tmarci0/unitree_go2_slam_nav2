@@ -155,7 +155,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             "database_path",
-            default_value="~/proj/ros/src/rtabmap_slam/database/rtabmap_go2_vslam.db",
+            default_value="/path/to/maps/rtabmap_go2_vslam.db",
             description="RGB-D/LiDAR SLAM database path.",
         ),
         DeclareLaunchArgument(

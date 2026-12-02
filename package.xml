@@ -4,7 +4,7 @@
   <name>go2_rtabmap</name>
   <version>0.1.0</version>
   <description>RTAB-Map RGB-D and LiDAR mapping with Go2 odometry for a Unitree Go2 and Intel RealSense D435i.</description>
-  <maintainer email="tmarci10@gmail.com">unitree</maintainer>
+  <maintainer email="maintainer@example.com">unitree</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

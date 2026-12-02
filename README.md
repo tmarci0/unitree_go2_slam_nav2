@@ -24,9 +24,9 @@ mkdir -p database
 ```
 
 Go2 must publish `/utlidar/robot_odom`; Unitree LiDAR modes also need
-`/utlidar/cloud_deskewed`. The launches use DDS domain 0 and interface
-`enP8p1s0`. Check `config/cyclonedds_go2.xml` and the sensor mount poses
-for the target computer and robot.
+`/utlidar/cloud_deskewed`. The launches use DDS domain 0. Replace
+`YOUR_NETWORK_INTERFACE` in `config/cyclonedds_go2.xml` with your wired
+interface and check the sensor mount poses for the robot.
 
 ## Run
 
@@ -47,13 +47,14 @@ ros2 launch go2_rtabmap rtabmap_slam.launch.py mapping:=false \
 ```
 
 Pass `database_path` explicitly. Its default directory is
-`~/proj/ros/src/rtabmap_slam/database/`. Mapping defaults to
+`/path/to/maps/`. Mapping defaults to
 `delete_db:=true`, which clears the selected database at startup.
 
 The installed `rtabmap_slam_start.sh` wrapper remains available through
 `ros2 run go2_rtabmap rtabmap_slam_start.sh`. It sources ROS Humble,
-`~/unitree_ros2/setup.sh`, and `~/proj/ros/install/setup.bash`; those paths
-must match the target environment.
+`/path/to/unitree_ros2/setup.sh`, and `/path/to/ros2_ws/install/setup.bash`.
+Replace the `/path/to/...` values in the startup and recording scripts with
+your local paths before use.
 
 RealSense and Hesai drivers start by default in their modes. Use
 `start_realsense:=false` or `start_hesai:=false` for an already running

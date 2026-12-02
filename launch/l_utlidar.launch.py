@@ -45,7 +45,7 @@ def generate_launch_description():
         DeclareLaunchArgument("publish_map_tf", default_value="true"),
         DeclareLaunchArgument(
             "database_path",
-            default_value="~/proj/ros/src/rtabmap_slam/database/rtabmap_go2_lidar.db",
+            default_value="/path/to/maps/rtabmap_go2_lidar.db",
         ),
         DeclareLaunchArgument("mapping", default_value="true"),
         DeclareLaunchArgument("delete_db", default_value="true"),
