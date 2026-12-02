@@ -169,7 +169,7 @@ local_costmap:
         combination_method: 1
         observation_sources: cloud_mark cloud_clear
 
-        # Obstacle marking; height limits are in the costmap reference frame.
+        # Match the scan height band in floor-aligned odom (m).
         cloud_mark:
           topic: /cloud_registered_body
           data_type: PointCloud2
@@ -177,10 +177,10 @@ local_costmap:
           clearing: false
           obstacle_min_range: 0.0
           obstacle_max_range: 3.0
-          min_obstacle_height: -0.25
-          max_obstacle_height: 0.50
+          min_obstacle_height: 0.15
+          max_obstacle_height: 0.6
 
-        # Ground returns provide clearing rays.
+        # Include ground returns for clearing, up to the marking height limit.
         cloud_clear:
           topic: /cloud_registered_body
           data_type: PointCloud2
@@ -190,7 +190,7 @@ local_costmap:
           raytrace_min_range: 0.5
           raytrace_max_range: 4.0
           min_obstacle_height: -2.0
-          max_obstacle_height: 0.50
+          max_obstacle_height: 0.6
 
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
@@ -232,7 +232,7 @@ global_costmap:
         combination_method: 1
         observation_sources: cloud_mark cloud_clear
 
-        # Obstacle marking; height limits are in the costmap reference frame.
+        # Match the scan height band in floor-aligned map (m).
         cloud_mark:
           topic: /cloud_registered_body
           data_type: PointCloud2
@@ -240,10 +240,10 @@ global_costmap:
           clearing: false
           obstacle_min_range: 0.0
           obstacle_max_range: 3.0
-          min_obstacle_height: -0.25
-          max_obstacle_height: 0.50
+          min_obstacle_height: 0.15
+          max_obstacle_height: 0.6
 
-        # Ground returns provide clearing rays.
+        # Include ground returns for clearing, up to the marking height limit.
         cloud_clear:
           topic: /cloud_registered_body
           data_type: PointCloud2
@@ -253,7 +253,7 @@ global_costmap:
           raytrace_min_range: 0.5
           raytrace_max_range: 4.0
           min_obstacle_height: -2.0
-          max_obstacle_height: 0.50
+          max_obstacle_height: 0.6
 
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
