@@ -90,7 +90,7 @@ def declare_arguments(config_directory):
             "cmd_vel_timeout", default_value="0.35",
             description="Motion command timeout, in seconds."),
         DeclareLaunchArgument(
-            "unitree_sdk_lib", default_value="/home/unitree/proj/install/lib",
+            "unitree_sdk_lib", default_value="/path/to/unitree_sdk2/install/lib",
             description="SDK library directory used by slam_motion."),
     ]
 

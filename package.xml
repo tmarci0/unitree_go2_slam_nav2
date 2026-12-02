@@ -3,7 +3,7 @@
   <name>go2_slam</name>
   <version>0.0.0</version>
   <description>Go2 FAST-LIO SLAM and navigation with a ground-aligned robot frame.</description>
-  <maintainer email="tamasmarci@stud.uni-obuda.hu">unitree</maintainer>
+  <maintainer email="maintainer@example.com">unitree</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

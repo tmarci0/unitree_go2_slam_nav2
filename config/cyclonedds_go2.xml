@@ -4,7 +4,7 @@
   <Domain Id="0">
     <General>
       <Interfaces>
-        <NetworkInterface name="enP8p1s0" priority="default" multicast="default"/>
+        <NetworkInterface name="YOUR_NETWORK_INTERFACE" priority="default" multicast="default"/>
       </Interfaces>
     </General>
   </Domain>

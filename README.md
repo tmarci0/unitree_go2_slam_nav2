@@ -31,8 +31,10 @@ Replace the example paths with your built workspaces. Source the same environmen
 in each terminal used to launch the pipeline. The Go2 interface must also provide
 `/sportmodestate` for the footprint height estimate.
 
-`UNITREE_TOOLS_DIR` must contain `go2/motion/CMakeLists.txt`. If the SDK is installed
-elsewhere, also set the runtime `unitree_sdk_lib` argument to its library directory.
+`UNITREE_TOOLS_DIR` must contain `go2/motion/CMakeLists.txt`. Set `UNITREE_PREFIX`
+to your Unitree SDK2 installation prefix and the runtime `unitree_sdk_lib`
+argument to its library directory. The supplied `/path/to/...` values are
+placeholders to replace before building or launching.
 
 ## Usage
 
@@ -60,7 +62,8 @@ Set `enable_go2_motion:=false` to run Nav2 without the motion interface.
 
 ## Robot setup
 
-Set the wired interface in `config/cyclonedds_go2.xml`. Keep the robot
+Replace `YOUR_NETWORK_INTERFACE` in `config/cyclonedds_go2.xml` with the wired
+interface on your computer. Keep the robot
 still during startup alignment. Check footprint height calibration, scan/costmap
 height limits, localization initial pose, and `/Odometry` velocity feedback for
 the deployed robot and map.

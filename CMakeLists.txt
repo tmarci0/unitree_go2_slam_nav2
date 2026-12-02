@@ -10,7 +10,7 @@ find_package(tf2_ros REQUIRED)
 find_package(unitree_go REQUIRED)
 find_package(yaml-cpp REQUIRED)
 
-set(UNITREE_PREFIX "/home/unitree/proj/install"
+set(UNITREE_PREFIX "/path/to/unitree_sdk2/install"
   CACHE PATH "Unitree SDK installation prefix")
 set(UNITREE_TOOLS_DIR ""
   CACHE PATH "unitreeTools repository containing go2/motion")
